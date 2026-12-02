@@ -9,6 +9,16 @@ class MyBooks extends Component {
   state = {
     books: [...booksData].sort((a, b) => a.title.localeCompare(b.title)),
     sortBy: "title",
+    search: "",
+    maxPrice: "",
+  };
+
+  searchChange = (e) => {
+    this.setState({ search: e.target.value });
+  };
+
+  maxPriceChange = (e) => {
+    this.setState({ maxPrice: e.target.value });
   };
 
   sortByTitle = () => {
@@ -35,10 +45,35 @@ class MyBooks extends Component {
   };
 
   render() {
+    const filteredBooks = this.state.books.filter((book) => {
+      return (
+        book.title.toLowerCase().includes(this.state.search.toLowerCase()) &&
+        (this.state.maxPrice === "" ||
+          book.price <= Number(this.state.maxPrice))
+      );
+    });
+
     return (
       <>
         <main>
           <Container className="mt-4" style={{ maxWidth: "1200px" }}>
+            <MyForm
+              search={this.state.search}
+              maxPrice={this.state.maxPrice}
+              onSearchChange={this.searchChange}
+              onMaxPriceChange={this.maxPriceChange}
+            />
+            <MyButtons
+              sortBy={this.state.sortBy}
+              onSortByTitle={this.sortByTitle}
+              onSortByPriceAsc={this.sortByPriceAsc}
+              onSortByPriceDesc={this.sortByPriceDesc}
+            />
+            <Row>
+              <p className="m-0 mb-3 text-dark">
+                {filteredBooks.length} libri trovati
+              </p>
+            </Row>
             <Row>
               {filteredBooks.map((book) => (
                 <MyCard key={book.asin} card={book} />
