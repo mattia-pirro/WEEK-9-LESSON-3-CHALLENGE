@@ -6,7 +6,7 @@ const MyForm = ({ search, maxPrice, onSearchChange, onMaxPriceChange }) => {
       <Form>
         <Row className="mb-3">
           <Col xs={12} md={6} className="mb-3 mb-md-0">
-            <Form.Group>
+            <Form.Group controlId="search">
               <Form.Label className="text-dark">Cerca un libro</Form.Label>
               <Form.Control
                 type="text"
@@ -17,7 +17,7 @@ const MyForm = ({ search, maxPrice, onSearchChange, onMaxPriceChange }) => {
             </Form.Group>
           </Col>
           <Col xs={12} md={6}>
-            <Form.Group>
+            <Form.Group controlId="maxPrice">
               <Form.Label className="text-dark">Prezzo massimo</Form.Label>
               <Form.Select value={maxPrice} onChange={onMaxPriceChange}>
                 <option value="">Tutti</option>
